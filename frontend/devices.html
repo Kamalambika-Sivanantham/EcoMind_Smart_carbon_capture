@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EcoMind — Devices</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">🌱</div>
+    <div><h1>EcoMind</h1><p>Smart Classroom<br/>CO₂ Monitoring System</p></div>
+  </div>
+  <nav>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="co2-monitoring.html">☁️ CO₂ Monitoring</a>
+    <a href="air-quality.html">😮‍💨 Air Quality</a>
+    <a href="devices.html" class="active">🖥️ Devices</a>
+    <a href="ai-prediction.html">📈 AI Prediction</a>
+    <a href="alerts.html">🔔 Alerts</a>
+    <a href="analytics.html">📊 Analytics</a>
+    <a href="reports.html">📄 Reports</a>
+    <a href="settings.html">⚙️ Settings</a>
+  </nav>
+  <div class="sys-status">
+    <div class="badge">System Status</div>
+    <div class="shield">🛡️</div>
+    <div class="ok">All Systems<br/>Operational</div>
+    <div class="device-mini"><span>🌐 CO₂ Sensor</span><b id="m-sensor">Active</b></div>
+    <div class="device-mini"><span>📶 Wi-Fi Connection</span><b id="m-wifi">Connected</b></div>
+    <div class="device-mini"><span>📋 Data Logging</span><b id="m-log">Active</b></div>
+    <div class="v-tag">ⓘ EcoMind v1.0<br/>AI Powered Monitoring</div>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div>
+      <h2>Devices</h2>
+      <div class="sub"><span class="dot"></span>Connected sensors & system health</div>
+    </div>
+    <div class="top-pills">
+      <div class="pill">🏛 Room: <b>Class 101</b></div>
+      <div class="pill">🕒 Last Updated: <b id="last-updated">Just Now</b></div>
+      <div class="pill live">📶 Live</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid cols-3">
+    <div class="card kpi">
+      <div class="label">🖥️ Devices Online</div>
+      <div class="value good" id="kpi-online">--</div>
+      <div class="delta">out of <span id="kpi-total">--</span> registered</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">☁️ CO₂ Sensor Reading</div>
+      <div class="value" id="kpi-sensor-val">--</div>
+      <div class="delta">Live feed</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">🛠️ Last Calibration</div>
+      <div class="value" id="kpi-calibration">--</div>
+      <div class="delta">Recommended: every 30 days</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="panel-title">All Devices</div>
+    <table class="data-table">
+      <thead><tr><th>Device</th><th>Status</th><th>Detail</th></tr></thead>
+      <tbody id="device-table"></tbody>
+    </table>
+    <button class="btn" id="refresh-btn" style="width:auto;padding:9px 18px;">🔄 Refresh Devices</button>
+  </div>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/devices.js"></script>
+</body>
+</html>

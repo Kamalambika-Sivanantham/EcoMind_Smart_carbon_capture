@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EcoMind — Settings</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">🌱</div>
+    <div><h1>EcoMind</h1><p>Smart Classroom<br/>CO₂ Monitoring System</p></div>
+  </div>
+  <nav>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="co2-monitoring.html">☁️ CO₂ Monitoring</a>
+    <a href="air-quality.html">😮‍💨 Air Quality</a>
+    <a href="devices.html">🖥️ Devices</a>
+    <a href="ai-prediction.html">📈 AI Prediction</a>
+    <a href="alerts.html">🔔 Alerts</a>
+    <a href="analytics.html">📊 Analytics</a>
+    <a href="reports.html">📄 Reports</a>
+    <a href="settings.html" class="active">⚙️ Settings</a>
+  </nav>
+  <div class="sys-status">
+    <div class="badge">System Status</div>
+    <div class="shield">🛡️</div>
+    <div class="ok">All Systems<br/>Operational</div>
+    <div class="device-mini"><span>🌐 CO₂ Sensor</span><b id="m-sensor">Active</b></div>
+    <div class="device-mini"><span>📶 Wi-Fi Connection</span><b id="m-wifi">Connected</b></div>
+    <div class="device-mini"><span>📋 Data Logging</span><b id="m-log">Active</b></div>
+    <div class="v-tag">ⓘ EcoMind v1.0<br/>AI Powered Monitoring</div>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div>
+      <h2>Settings</h2>
+      <div class="sub"><span class="dot"></span>Connection & preferences</div>
+    </div>
+  </div>
+
+  <div class="save-banner" id="save-banner">✅ Settings saved.</div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <div class="panel-title">Backend Connection</div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="api-base">API Base URL</label>
+        <input type="text" id="api-base" placeholder="http://localhost:8000" />
+        <div class="hint">The FastAPI backend URL this dashboard connects to (main.py).</div>
+      </div>
+      <div class="field">
+        <label for="room-name">Room Name</label>
+        <input type="text" id="room-name" placeholder="Class 101" />
+        <div class="hint">Display label shown across the dashboard.</div>
+      </div>
+    </div>
+    <div id="conn-status" class="hint"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <div class="panel-title">Notification Preferences</div>
+    <div class="toggle-row">
+      <div><b>Critical CO₂ Alerts</b><div class="hint">Notify when CO₂ exceeds the safe threshold.</div></div>
+      <label class="switch"><input type="checkbox" id="notif-critical" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div><b>Device Status Alerts</b><div class="hint">Notify when a device goes offline.</div></div>
+      <label class="switch"><input type="checkbox" id="notif-devices" checked><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <div><b>Daily Summary</b><div class="hint">Show a daily sustainability summary alert.</div></div>
+      <label class="switch"><input type="checkbox" id="notif-summary"><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="panel-title">CO₂ Safe Range (backend-configured)</div>
+    <div class="stat-grid">
+      <div class="stat"><div class="l">Minimum</div><div class="v" id="range-min">-- ppm</div></div>
+      <div class="stat"><div class="l">Maximum</div><div class="v" id="range-max">-- ppm</div></div>
+    </div>
+    <div class="hint" style="margin-top:10px;">These thresholds are defined in the backend (main.py) and used to trigger alerts.</div>
+  </div>
+
+  <div class="btn-row" style="margin-top:16px;">
+    <button class="btn primary" id="save-btn">💾 Save Settings</button>
+    <button class="btn" id="reset-btn">↺ Reset to Defaults</button>
+  </div>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

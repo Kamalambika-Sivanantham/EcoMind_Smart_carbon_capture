@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EcoMind — Analytics</title>
+<link rel="stylesheet" href="css/styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">🌱</div>
+    <div><h1>EcoMind</h1><p>Smart Classroom<br/>CO₂ Monitoring System</p></div>
+  </div>
+  <nav>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="co2-monitoring.html">☁️ CO₂ Monitoring</a>
+    <a href="air-quality.html">😮‍💨 Air Quality</a>
+    <a href="devices.html">🖥️ Devices</a>
+    <a href="ai-prediction.html">📈 AI Prediction</a>
+    <a href="alerts.html">🔔 Alerts</a>
+    <a href="analytics.html" class="active">📊 Analytics</a>
+    <a href="reports.html">📄 Reports</a>
+    <a href="settings.html">⚙️ Settings</a>
+  </nav>
+  <div class="sys-status">
+    <div class="badge">System Status</div>
+    <div class="shield">🛡️</div>
+    <div class="ok">All Systems<br/>Operational</div>
+    <div class="device-mini"><span>🌐 CO₂ Sensor</span><b id="m-sensor">Active</b></div>
+    <div class="device-mini"><span>📶 Wi-Fi Connection</span><b id="m-wifi">Connected</b></div>
+    <div class="device-mini"><span>📋 Data Logging</span><b id="m-log">Active</b></div>
+    <div class="v-tag">ⓘ EcoMind v1.0<br/>AI Powered Monitoring</div>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div>
+      <h2>Analytics</h2>
+      <div class="sub"><span class="dot"></span>Trends & eco performance insights</div>
+    </div>
+    <div class="top-pills">
+      <div class="pill">🏛 Room: <b>Class 101</b></div>
+      <div class="pill">🕒 Last Updated: <b id="last-updated">Just Now</b></div>
+      <div class="pill live">📶 Live</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid cols-3">
+    <div class="card kpi">
+      <div class="label">🌍 Eco Score</div>
+      <div class="value good" id="kpi-eco">--<span class="unit">/100</span></div>
+      <div class="delta">Overall performance</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">⚙️ System Efficiency</div>
+      <div class="value good" id="kpi-eff">--<span class="unit"> %</span></div>
+      <div class="delta">Ventilation / filtration</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">☁️ Net CO₂ Reduction</div>
+      <div class="value good" id="kpi-net">-- kg</div>
+      <div class="delta">Captured minus emitted, today</div>
+    </div>
+  </div>
+
+  <div class="mid-grid">
+    <div class="card">
+      <div class="panel-title">7-Day CO₂ Trend</div>
+      <canvas id="trendChart" height="130"></canvas>
+    </div>
+    <div class="card">
+      <div class="panel-title">Eco Score Breakdown</div>
+      <canvas id="ecoBarChart" height="130"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="panel-title">Live Metric Comparison (vs Yesterday)</div>
+    <table class="data-table">
+      <thead><tr><th>Metric</th><th>Current</th><th>Change</th></tr></thead>
+      <tbody id="metrics-table"></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/analytics.js"></script>
+</body>
+</html>

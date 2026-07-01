@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EcoMind — CO₂ Monitoring</title>
+<link rel="stylesheet" href="css/styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">🌱</div>
+    <div><h1>EcoMind</h1><p>Smart Classroom<br/>CO₂ Monitoring System</p></div>
+  </div>
+  <nav>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="co2-monitoring.html" class="active">☁️ CO₂ Monitoring</a>
+    <a href="air-quality.html">😮‍💨 Air Quality</a>
+    <a href="devices.html">🖥️ Devices</a>
+    <a href="ai-prediction.html">📈 AI Prediction</a>
+    <a href="alerts.html">🔔 Alerts</a>
+    <a href="analytics.html">📊 Analytics</a>
+    <a href="reports.html">📄 Reports</a>
+    <a href="settings.html">⚙️ Settings</a>
+  </nav>
+  <div class="sys-status">
+    <div class="badge">System Status</div>
+    <div class="shield">🛡️</div>
+    <div class="ok">All Systems<br/>Operational</div>
+    <div class="device-mini"><span>🌐 CO₂ Sensor</span><b id="m-sensor">Active</b></div>
+    <div class="device-mini"><span>📶 Wi-Fi Connection</span><b id="m-wifi">Connected</b></div>
+    <div class="device-mini"><span>📋 Data Logging</span><b id="m-log">Active</b></div>
+    <div class="v-tag">ⓘ EcoMind v1.0<br/>AI Powered Monitoring</div>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div>
+      <h2>CO₂ Monitoring</h2>
+      <div class="sub"><span class="dot"></span>Detailed carbon dioxide tracking</div>
+    </div>
+    <div class="top-pills">
+      <div class="pill">🏛 Room: <b>Class 101</b></div>
+      <div class="pill">🕒 Last Updated: <b id="last-updated">Just Now</b></div>
+      <div class="pill live">📶 Live</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid cols-3">
+    <div class="card kpi">
+      <div class="label">☁️ Current CO₂ Level</div>
+      <div class="value" id="kpi-co2">--<span class="unit"> ppm</span></div>
+      <div class="status good" id="kpi-co2-status">● Good</div>
+      <div class="delta" id="kpi-co2-delta">vs yesterday</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">📉 Safe Range</div>
+      <div class="value" id="kpi-range" style="font-size:19px;">-- ppm</div>
+      <div class="delta">Recommended classroom range</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">⚙️ System Efficiency</div>
+      <div class="value good" id="kpi-eff">-- %</div>
+      <div class="delta">Ventilation / filtration</div>
+    </div>
+  </div>
+
+  <div class="mid-grid">
+    <div class="card">
+      <div class="panel-title">CO₂ Monitoring Overview</div>
+      <div class="overview-body">
+        <div class="gauge-wrap">
+          <canvas id="gaugeChart" width="160" height="160"></canvas>
+          <div class="gauge-num" id="gauge-num">--</div>
+          <div class="gauge-unit">ppm</div>
+          <div class="status good" id="gauge-status" style="margin-top:6px;">● Good</div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="l">CO₂ Captured Today</div><div class="v" id="o-captured">-- kg</div></div>
+          <div class="stat"><div class="l">Estimated CO₂ Reduction</div><div class="v good" id="o-reduction">-- kg</div></div>
+          <div class="stat"><div class="l">CO₂ Emitted</div><div class="v" id="o-emitted">-- kg</div></div>
+          <div class="stat"><div class="l">Net CO₂ Reduction</div><div class="v good" id="o-net">-- kg</div></div>
+          <div class="stat"><div class="l">Carbon Saved</div><div class="v" id="o-saved">-- kg</div></div>
+          <div class="stat"><div class="l">Trees Equivalent</div><div class="v good" id="o-trees">--</div></div>
+          <div class="safe-range"><span class="l">Safe Range</span><b id="o-range">400 – 1000 ppm</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="panel-title">CO₂ Level (Last 7 Days) <span style="font-size:12px;color:var(--muted);">This Week ▾</span></div>
+      <canvas id="historyChart" height="110"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="panel-title">7-Day Daily Average Breakdown</div>
+    <table class="data-table">
+      <thead><tr><th>Date</th><th>Average CO₂ (ppm)</th><th>Status</th></tr></thead>
+      <tbody id="co2-table"></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/co2-monitoring.js"></script>
+</body>
+</html>

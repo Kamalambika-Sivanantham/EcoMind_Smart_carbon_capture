@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EcoMind — AI Prediction</title>
+<link rel="stylesheet" href="css/styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">🌱</div>
+    <div><h1>EcoMind</h1><p>Smart Classroom<br/>CO₂ Monitoring System</p></div>
+  </div>
+  <nav>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="co2-monitoring.html">☁️ CO₂ Monitoring</a>
+    <a href="air-quality.html">😮‍💨 Air Quality</a>
+    <a href="devices.html">🖥️ Devices</a>
+    <a href="ai-prediction.html" class="active">📈 AI Prediction</a>
+    <a href="alerts.html">🔔 Alerts</a>
+    <a href="analytics.html">📊 Analytics</a>
+    <a href="reports.html">📄 Reports</a>
+    <a href="settings.html">⚙️ Settings</a>
+  </nav>
+  <div class="sys-status">
+    <div class="badge">System Status</div>
+    <div class="shield">🛡️</div>
+    <div class="ok">All Systems<br/>Operational</div>
+    <div class="device-mini"><span>🌐 CO₂ Sensor</span><b id="m-sensor">Active</b></div>
+    <div class="device-mini"><span>📶 Wi-Fi Connection</span><b id="m-wifi">Connected</b></div>
+    <div class="device-mini"><span>📋 Data Logging</span><b id="m-log">Active</b></div>
+    <div class="v-tag">ⓘ EcoMind v1.0<br/>AI Powered Monitoring</div>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div>
+      <h2>AI Prediction</h2>
+      <div class="sub"><span class="dot"></span>Forecasted CO₂ trend, next 30 minutes</div>
+    </div>
+    <div class="top-pills">
+      <div class="pill">🏛 Room: <b>Class 101</b></div>
+      <div class="pill">🕒 Last Updated: <b id="last-updated">Just Now</b></div>
+      <div class="pill live">📶 Live</div>
+    </div>
+  </div>
+
+  <div class="mid-grid">
+    <div class="card">
+      <div class="panel-title">AI CO₂ Prediction ⓘ</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Next 30 Minutes Prediction</div>
+      <div class="pred-num" id="pred-num">-- ppm</div>
+      <div class="pred-status" id="pred-status">● Moderate</div>
+      <canvas id="predChart" height="90"></canvas>
+      <div class="pred-foot">
+        <div>Prediction Trend<br/><b id="pred-trend">--</b></div>
+        <div style="text-align:right;">Confidence<br/><b id="pred-conf">--%</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="panel-title">How the Prediction Works</div>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.7;">
+        EcoMind's forecasting model looks at the last 30 minutes of CO₂ readings and fits a trend line
+        to estimate where the level is headed over the next 30 minutes. A confidence score reflects
+        how closely recent readings match that trend — steadier data means higher confidence.
+      </p>
+      <div class="stat-grid" style="margin-top:14px;">
+        <div class="stat"><div class="l">Current CO₂</div><div class="v" id="cur-co2">-- ppm</div></div>
+        <div class="stat"><div class="l">Predicted CO₂ (+30 min)</div><div class="v" id="pred-co2-dup">-- ppm</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="panel-title">Prediction History (recent samples)</div>
+    <table class="data-table">
+      <thead><tr><th>Sample</th><th>Predicted (ppm)</th></tr></thead>
+      <tbody id="pred-table"></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/ai-prediction.js"></script>
+</body>
+</html>

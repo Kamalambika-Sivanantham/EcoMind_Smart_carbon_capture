@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EcoMind — Alerts</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">🌱</div>
+    <div><h1>EcoMind</h1><p>Smart Classroom<br/>CO₂ Monitoring System</p></div>
+  </div>
+  <nav>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="co2-monitoring.html">☁️ CO₂ Monitoring</a>
+    <a href="air-quality.html">😮‍💨 Air Quality</a>
+    <a href="devices.html">🖥️ Devices</a>
+    <a href="ai-prediction.html">📈 AI Prediction</a>
+    <a href="alerts.html" class="active">🔔 Alerts</a>
+    <a href="analytics.html">📊 Analytics</a>
+    <a href="reports.html">📄 Reports</a>
+    <a href="settings.html">⚙️ Settings</a>
+  </nav>
+  <div class="sys-status">
+    <div class="badge">System Status</div>
+    <div class="shield">🛡️</div>
+    <div class="ok">All Systems<br/>Operational</div>
+    <div class="device-mini"><span>🌐 CO₂ Sensor</span><b id="m-sensor">Active</b></div>
+    <div class="device-mini"><span>📶 Wi-Fi Connection</span><b id="m-wifi">Connected</b></div>
+    <div class="device-mini"><span>📋 Data Logging</span><b id="m-log">Active</b></div>
+    <div class="v-tag">ⓘ EcoMind v1.0<br/>AI Powered Monitoring</div>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div>
+      <h2>Alerts & Notifications</h2>
+      <div class="sub"><span class="dot"></span>All classroom system alerts</div>
+    </div>
+    <div class="top-pills">
+      <div class="pill">🏛 Room: <b>Class 101</b></div>
+      <div class="pill">🕒 Last Updated: <b id="last-updated">Just Now</b></div>
+      <div class="pill live">📶 Live</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid cols-3">
+    <div class="card kpi">
+      <div class="label">🔔 Total Alerts</div>
+      <div class="value" id="kpi-total">--</div>
+      <div class="delta">Last 30 shown</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">🟢 Good</div>
+      <div class="value good" id="kpi-good">--</div>
+      <div class="delta">Informational</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">🔴 Critical</div>
+      <div class="value" id="kpi-critical" style="color:var(--red);">--</div>
+      <div class="delta">Needs attention</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="panel-title">All Alerts</div>
+    <div class="filter-bar">
+      <select id="filter-level">
+        <option value="all">All levels</option>
+        <option value="critical">Critical</option>
+        <option value="warning">Warning</option>
+        <option value="good">Good</option>
+      </select>
+    </div>
+    <div id="alert-list"></div>
+  </div>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/alerts.js"></script>
+</body>
+</html>

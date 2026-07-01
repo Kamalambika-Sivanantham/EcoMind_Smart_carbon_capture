@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EcoMind — Air Quality</title>
+<link rel="stylesheet" href="css/styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">🌱</div>
+    <div><h1>EcoMind</h1><p>Smart Classroom<br/>CO₂ Monitoring System</p></div>
+  </div>
+  <nav>
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="co2-monitoring.html">☁️ CO₂ Monitoring</a>
+    <a href="air-quality.html" class="active">😮‍💨 Air Quality</a>
+    <a href="devices.html">🖥️ Devices</a>
+    <a href="ai-prediction.html">📈 AI Prediction</a>
+    <a href="alerts.html">🔔 Alerts</a>
+    <a href="analytics.html">📊 Analytics</a>
+    <a href="reports.html">📄 Reports</a>
+    <a href="settings.html">⚙️ Settings</a>
+  </nav>
+  <div class="sys-status">
+    <div class="badge">System Status</div>
+    <div class="shield">🛡️</div>
+    <div class="ok">All Systems<br/>Operational</div>
+    <div class="device-mini"><span>🌐 CO₂ Sensor</span><b id="m-sensor">Active</b></div>
+    <div class="device-mini"><span>📶 Wi-Fi Connection</span><b id="m-wifi">Connected</b></div>
+    <div class="device-mini"><span>📋 Data Logging</span><b id="m-log">Active</b></div>
+    <div class="v-tag">ⓘ EcoMind v1.0<br/>AI Powered Monitoring</div>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div>
+      <h2>Air Quality</h2>
+      <div class="sub"><span class="dot"></span>AQI, temperature & humidity comfort</div>
+    </div>
+    <div class="top-pills">
+      <div class="pill">🏛 Room: <b>Class 101</b></div>
+      <div class="pill">🕒 Last Updated: <b id="last-updated">Just Now</b></div>
+      <div class="pill live">📶 Live</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid cols-3">
+    <div class="card kpi">
+      <div class="label">🌿 Air Quality Index</div>
+      <div class="value" id="kpi-aqi">--</div>
+      <div class="status good" id="kpi-aqi-status">● Good</div>
+      <div class="delta" id="kpi-aqi-delta">vs yesterday</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">🌡️ Temperature</div>
+      <div class="value" id="kpi-temp">--<span class="unit"> °C</span></div>
+      <div class="status good">● Comfort</div>
+      <div class="delta" id="kpi-temp-delta">vs yesterday</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">💧 Humidity</div>
+      <div class="value" id="kpi-hum">--<span class="unit"> %</span></div>
+      <div class="status good">● Comfort</div>
+      <div class="delta" id="kpi-hum-delta">vs yesterday</div>
+    </div>
+  </div>
+
+  <div class="mid-grid">
+    <div class="card eco-ring-wrap">
+      <div class="panel-title">Air Quality Index</div>
+      <canvas id="aqiChart" width="150" height="150"></canvas>
+      <div class="eco-num" id="aqi-num" style="margin-top:-86px;">--</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">out of 500</div>
+      <div class="eco-note" id="aqi-note">Lower is better.</div>
+    </div>
+
+    <div class="card">
+      <div class="panel-title">AQI Reference Guide</div>
+      <table class="data-table">
+        <thead><tr><th>Range</th><th>Category</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>0 – 50</td><td>Good</td><td><span class="badge good">Safe</span></td></tr>
+          <tr><td>51 – 100</td><td>Moderate</td><td><span class="badge warning">Caution</span></td></tr>
+          <tr><td>101 – 150</td><td>Unhealthy (Sensitive)</td><td><span class="badge warning">Caution</span></td></tr>
+          <tr><td>151+</td><td>Unhealthy</td><td><span class="badge critical">Ventilate</span></td></tr>
+        </tbody>
+      </table>
+      <div class="eco-note" style="text-align:left;margin-top:12px;">ⓘ Reference thresholds for classroom air quality guidance.</div>
+    </div>
+  </div>
+
+  <div class="bottom-grid cols-2">
+    <div class="card">
+      <div class="panel-title">Temperature Comfort</div>
+      <div class="stat-grid">
+        <div class="stat"><div class="l">Current</div><div class="v" id="t-current">-- °C</div></div>
+        <div class="stat"><div class="l">Change vs Yesterday</div><div class="v" id="t-change">--</div></div>
+        <div class="safe-range"><span class="l">Ideal Classroom Range</span><b>21 – 26 °C</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="panel-title">Humidity Comfort</div>
+      <div class="stat-grid">
+        <div class="stat"><div class="l">Current</div><div class="v" id="h-current">-- %</div></div>
+        <div class="stat"><div class="l">Change vs Yesterday</div><div class="v" id="h-change">--</div></div>
+        <div class="safe-range"><span class="l">Ideal Classroom Range</span><b>40 – 60 %</b></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="js/common.js"></script>
+<script src="js/air-quality.js"></script>
+</body>
+</html>
